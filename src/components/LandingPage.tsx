@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { Quiz } from "./Quiz";
+import { RoofEmblem } from "./Logo";
 import { getDict, paths, type Lang } from "@/lib/i18n";
 
 function ServiceIcon({ i }: { i: number }) {
@@ -19,40 +20,6 @@ function ServiceIcon({ i }: { i: number }) {
   );
 }
 
-function RoofIllustration({ lang }: { lang: Lang }) {
-  return (
-    <svg viewBox="0 0 520 300" className="h-auto w-full" role="img" aria-label={lang === "es" ? "Ilustración de una casa con techo de tejas" : "Illustration of a home with a shingled roof"}>
-      <defs>
-        <pattern id="shingles" width="26" height="14" patternUnits="userSpaceOnUse">
-          <path d="M0 0h26v14H0z" fill="#3b4a63" />
-          <path d="M0 13.2h26" stroke="#2b3850" strokeWidth="1.6" />
-          <path d="M13 0v6.6M0 6.6v6.6M26 6.6v6.6" stroke="#2b3850" strokeWidth="1.4" />
-        </pattern>
-      </defs>
-      <circle cx="430" cy="70" r="34" fill="#f1dfd3" />
-      <path d="M0 262h520" stroke="#e7e2da" strokeWidth="2" />
-      {/* house body */}
-      <path d="M110 150v112h300V150" fill="#ffffff" stroke="#d6cfc3" strokeWidth="2" />
-      {/* roof */}
-      <path d="M70 160 260 40l190 120-22 14-168-106L92 174Z" fill="#1e293b" />
-      <path d="M92 156 260 50l168 106-12 8-156-98-156 98Z" fill="url(#shingles)" />
-      {/* chimney */}
-      <path d="M352 80v-34h30v54Z" fill="#c85a32" />
-      <path d="M348 46h38v8h-38z" fill="#1e293b" />
-      {/* windows + door */}
-      <rect x="140" y="180" width="62" height="52" rx="3" fill="#f3efe8" stroke="#d6cfc3" strokeWidth="2" />
-      <path d="M171 180v52M140 206h62" stroke="#d6cfc3" strokeWidth="2" />
-      <rect x="318" y="180" width="62" height="52" rx="3" fill="#f3efe8" stroke="#d6cfc3" strokeWidth="2" />
-      <path d="M349 180v52M318 206h62" stroke="#d6cfc3" strokeWidth="2" />
-      <path d="M232 262v-62a28 28 0 0 1 56 0v62Z" fill="#334155" />
-      <circle cx="278" cy="232" r="2.5" fill="#f1dfd3" />
-      {/* shrubs */}
-      <ellipse cx="92" cy="252" rx="26" ry="14" fill="#e3e7df" />
-      <ellipse cx="428" cy="254" rx="30" ry="12" fill="#e3e7df" />
-    </svg>
-  );
-}
-
 export function LandingPage({ lang }: { lang: Lang }) {
   const t = getDict(lang);
   const p = paths(lang);
@@ -61,30 +28,29 @@ export function LandingPage({ lang }: { lang: Lang }) {
       <Header lang={lang} />
       <main className="flex-1">
         {/* Hero + quiz */}
-        <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[linear-gradient(180deg,#f4efe8_0%,#fafaf8_100%)]" aria-hidden="true" />
+        <section className="brand-navy relative overflow-hidden">
           <div className="relative mx-auto grid max-w-6xl gap-8 px-4 pb-14 pt-8 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-14 lg:pb-24 lg:pt-16">
             <div className="lg:pt-4">
-              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-slate">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-slate-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#6AA0FF]" aria-hidden="true" />
                 {t.hero.eyebrow}
               </p>
-              <h1 className="mt-4 font-display text-[2.1rem] font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
-                {t.hero.title} <span className="text-accent">{t.hero.titleAccent}</span>
+              <h1 className="mt-4 font-display text-[2.25rem] font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+                {t.hero.title} <span className="text-[#6AA0FF]">{t.hero.titleAccent}</span>
               </h1>
-              <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muted sm:text-lg">{t.hero.subtitle}</p>
-              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-slate">
+              <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-hero-sub sm:text-lg">{t.hero.subtitle}</p>
+              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-slate-200">
                 {t.hero.bullets.map((b) => (
                   <li key={b} className="inline-flex items-center gap-1.5">
-                    <svg viewBox="0 0 20 20" className="h-4 w-4 text-accent" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" className="h-4 w-4 text-[#6AA0FF]" aria-hidden="true">
                       <path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                     {b}
                   </li>
                 ))}
               </ul>
-              <div className="mt-10 hidden max-w-md lg:block">
-                <RoofIllustration lang={lang} />
+              <div className="mt-12 hidden lg:block" aria-hidden="true">
+                <RoofEmblem className="h-44 w-44 drop-shadow-[0_24px_40px_rgba(0,0,0,0.35)]" />
               </div>
             </div>
             <div className="lg:pt-2">
@@ -94,13 +60,13 @@ export function LandingPage({ lang }: { lang: Lang }) {
         </section>
 
         {/* How it works */}
-        <section id="how-it-works" className="border-y border-line bg-surface">
+        <section id="how-it-works" className="bg-surface">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{t.how.title}</h2>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{t.how.title}</h2>
             <ol className="mt-8 grid gap-5 md:grid-cols-3">
               {t.how.steps.map((s, i) => (
-                <li key={s.title} className="relative rounded-2xl border border-line bg-background p-6">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink font-display text-lg font-semibold text-white">{i + 1}</span>
+                <li key={s.title} className="relative rounded-2xl border border-line bg-alt p-6">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent font-display text-lg font-bold text-white">{i + 1}</span>
                   <h3 className="mt-4 text-lg font-semibold text-ink">{s.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.body}</p>
                 </li>
@@ -110,14 +76,15 @@ export function LandingPage({ lang }: { lang: Lang }) {
         </section>
 
         {/* Services */}
-        <section id="services" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
+        <section id="services" className="border-y border-line bg-alt">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
           <div className="max-w-2xl">
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{t.services.title}</h2>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{t.services.title}</h2>
             <p className="mt-3 text-[17px] leading-relaxed text-muted">{t.services.sub}</p>
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {t.services.items.map((s, i) => (
-              <div key={s.title} className="flex gap-4 rounded-2xl border border-line bg-surface p-5 sm:p-6">
+              <div key={s.title} className="flex gap-4 rounded-2xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(10,22,51,0.04)] sm:p-6">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
                   <ServiceIcon i={i} />
                 </span>
@@ -133,13 +100,14 @@ export function LandingPage({ lang }: { lang: Lang }) {
               {t.services.cta}
             </Link>
           </div>
+          </div>
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="border-t border-line bg-surface">
+        <section id="faq" className="bg-surface">
           <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:py-20">
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{t.faq.title}</h2>
-            <div className="divide-y divide-line rounded-2xl border border-line bg-background">
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{t.faq.title}</h2>
+            <div className="divide-y divide-line rounded-2xl border border-line bg-alt">
               {t.faq.items.map((f) => (
                 <details key={f.q} className="group px-5 py-4 sm:px-6">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">
@@ -157,10 +125,10 @@ export function LandingPage({ lang }: { lang: Lang }) {
 
         {/* Final CTA */}
         <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <div className="flex flex-col items-start gap-5 rounded-2xl bg-ink px-6 py-8 text-white sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-10">
+          <div className="flex flex-col items-start gap-5 brand-navy relative overflow-hidden rounded-2xl px-6 py-8 text-white sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-10">
             <div>
-              <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{t.finalCta.title}</h2>
-              <p className="mt-2 text-[15px] text-slate-300">{t.finalCta.body}</p>
+              <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{t.finalCta.title}</h2>
+              <p className="mt-2 text-[15px] text-hero-sub">{t.finalCta.body}</p>
             </div>
             <Link href={`${p.home}#quote`} className="inline-flex min-h-[52px] w-full items-center justify-center rounded-xl bg-accent px-6 text-base font-semibold text-white transition-colors hover:bg-accent-hover sm:w-auto">
               {t.finalCta.button}

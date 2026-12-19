@@ -157,13 +157,13 @@ export function Quiz({ lang }: { lang: Lang }) {
   const progress = step >= 4 ? 100 : ((step + 1) / TOTAL) * 100;
 
   const inputCls = (bad?: string) =>
-    `mt-1.5 block w-full rounded-xl border bg-surface px-4 py-3.5 text-base text-ink placeholder:text-slate-400 transition-colors focus:border-ink focus:outline-none ${
+    `mt-1.5 block w-full rounded-xl border bg-surface px-4 py-3.5 text-base text-ink placeholder:text-slate-400 transition-colors focus:border-accent focus:outline-none ${
       bad ? "border-red-500" : "border-line-strong"
     }`;
 
   return (
-    <div id="quote" className="scroll-mt-20 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_50px_-24px_rgba(30,41,59,0.35)]">
-      <div className="border-b border-line bg-[#fcfbf9] px-5 py-4 sm:px-7">
+    <div id="quote" className="scroll-mt-20 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_30px_70px_-24px_rgba(0,0,0,0.55)]">
+      <div className="border-b border-line bg-alt px-5 py-4 sm:px-7">
         <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-muted">
           <span>{step >= 4 ? q.done.title : q.stepLabel(step + 1, TOTAL)}</span>
           <span aria-hidden="true">{Math.round(progress)}%</span>
@@ -196,7 +196,7 @@ export function Quiz({ lang }: { lang: Lang }) {
                         : "border-line-strong bg-surface text-ink hover:border-accent hover:bg-accent-soft/60"
                     }`}
                   >
-                    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors ${selected ? "bg-accent text-white" : "bg-[#f3f0ea] text-slate group-hover:bg-accent group-hover:text-white"}`}>
+                    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors ${selected ? "bg-accent text-white" : "bg-accent-soft text-accent group-hover:bg-accent group-hover:text-white"}`}>
                       <OptionIcon step={step} k={opt.key} />
                     </span>
                     <span className="flex-1">{opt.label}</span>
@@ -338,12 +338,12 @@ export function Quiz({ lang }: { lang: Lang }) {
                 <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
-            <h2 ref={headingRef} tabIndex={-1} className="mt-4 font-display text-2xl font-semibold tracking-tight text-ink outline-none">
+            <h2 ref={headingRef} tabIndex={-1} className="mt-4 font-display text-2xl font-extrabold tracking-tight text-ink outline-none">
               {q.done.title}
             </h2>
             <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-muted">{q.done.body}</p>
 
-            <dl className="mt-6 divide-y divide-line rounded-xl border border-line bg-[#fcfbf9] text-left text-sm">
+            <dl className="mt-6 divide-y divide-line rounded-xl border border-line bg-alt text-left text-sm">
               <div className="px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-muted">{q.done.summaryTitle}</div>
               {[
                 [q.done.labels.project, label(0, answers.project)],

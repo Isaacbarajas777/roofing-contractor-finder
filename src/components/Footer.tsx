@@ -7,7 +7,7 @@ export function Footer({ lang }: { lang: Lang }) {
   const p = paths(lang);
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-line bg-surface">
+    <footer className="border-t border-line bg-alt">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-sm">
@@ -15,13 +15,13 @@ export function Footer({ lang }: { lang: Lang }) {
             <p className="mt-3 text-sm leading-relaxed text-muted">{t.footer.tagline}</p>
           </div>
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium" aria-label="Legal">
-            <Link href={p.privacy} className="text-ink underline-offset-4 hover:underline">
+            <Link href={p.privacy} className="text-ink underline-offset-4 hover:text-accent hover:underline">
               {t.footer.privacy}
             </Link>
-            <Link href={p.terms} className="text-ink underline-offset-4 hover:underline">
+            <Link href={p.terms} className="text-ink underline-offset-4 hover:text-accent hover:underline">
               {t.footer.terms}
             </Link>
-            <Link href={lang === "en" ? "/es" : "/"} className="text-muted underline-offset-4 hover:underline" hrefLang={lang === "en" ? "es" : "en"}>
+            <Link href={lang === "en" ? "/es" : "/"} className="text-muted underline-offset-4 hover:text-accent hover:underline" hrefLang={lang === "en" ? "es" : "en"}>
               {lang === "en" ? "Español" : "English"}
             </Link>
           </nav>

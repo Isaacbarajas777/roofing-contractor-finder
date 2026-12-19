@@ -1,22 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafaf8;
+  --background: #ffffff;
   --surface: #ffffff;
-  --ink: #1e293b;
-  --muted: #52607a;
-  --line: #e7e2da;
-  --line-strong: #d6cfc3;
-  --accent: #c85a32;
-  --accent-hover: #b24c27;
-  --accent-soft: #f7ebe4;
-  --slate: #334155;
+  --alt: #f8fafc;
+  --ink: #0a1633;
+  --navy: #0a1633;
+  --navy-2: #0b1736;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --accent: #0a58e6;
+  --accent-hover: #0847bd;
+  --accent-soft: #eaf1fe;
+  --slate: #475569;
+  --hero-sub: #cbd5e1;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-alt: var(--alt);
   --color-ink: var(--ink);
+  --color-navy: var(--navy);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
@@ -24,8 +30,9 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
   --color-slate: var(--slate);
+  --color-hero-sub: var(--hero-sub);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html {
@@ -42,6 +49,24 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Deep navy hero band with subtle diagonal royal-blue stripes, like the brand cover. */
+.brand-navy {
+  background-color: #0a1633;
+  background-image:
+    repeating-linear-gradient(
+      118deg,
+      rgba(10, 88, 230, 0) 0px,
+      rgba(10, 88, 230, 0) 54px,
+      rgba(10, 88, 230, 0.16) 54px,
+      rgba(10, 88, 230, 0.16) 92px,
+      rgba(10, 88, 230, 0) 92px,
+      rgba(10, 88, 230, 0) 150px,
+      rgba(37, 99, 235, 0.09) 150px,
+      rgba(37, 99, 235, 0.09) 206px
+    ),
+    radial-gradient(120% 90% at 85% 0%, rgba(10, 88, 230, 0.22) 0%, rgba(10, 88, 230, 0) 60%);
 }
 
 @media (prefers-reduced-motion: reduce) {

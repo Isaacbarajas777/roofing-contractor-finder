@@ -85,8 +85,8 @@ export const en: Dict = {
   nav: { cta: "Free Quote", switchTo: "/es", switchLabel: "Cambiar a español" },
   hero: {
     eyebrow: "Nationwide roofing matching service",
-    title: "Find a trusted local roofing contractor —",
-    titleAccent: "fast.",
+    title: "Find a trusted roofer",
+    titleAccent: "near you.",
     subtitle:
       "Answer 4 quick questions and get matched with a vetted roofer in your area for a free, no-obligation estimate.",
     bullets: ["Free estimates", "No obligation", "Local contractors"],
@@ -221,8 +221,8 @@ export const es: Dict = {
   nav: { cta: "Estimado Gratis", switchTo: "/", switchLabel: "Switch to English" },
   hero: {
     eyebrow: "Servicio nacional para encontrar contratistas de techos",
-    title: "Encuentra un contratista de techos confiable cerca de ti —",
-    titleAccent: "rápido.",
+    title: "Encuentra un techador confiable",
+    titleAccent: "cerca de ti.",
     subtitle:
       "Responde 4 preguntas rápidas y te conectamos con un contratista local para un estimado gratis y sin compromiso.",
     bullets: ["Estimados gratis", "Sin compromiso", "Contratistas locales"],

@@ -14,7 +14,7 @@ export function LegalPage({ lang, doc }: { lang: Lang; doc: LegalDoc }) {
           <Link href={paths(lang).home} className="text-sm font-medium text-muted hover:text-ink">
             {t.legal.back}
           </Link>
-          <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{doc.title}</h1>
+          <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{doc.title}</h1>
           <p className="mt-2 text-sm text-muted">{t.legal.updated}</p>
           <p className="mt-6 text-[16px] leading-relaxed text-slate">{doc.intro}</p>
           {doc.sections.map((s) => (

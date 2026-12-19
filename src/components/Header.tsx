@@ -6,10 +6,10 @@ import { getDict, paths, type Lang } from "@/lib/i18n";
 export function Header({ lang, showCta = true }: { lang: Lang; showCta?: boolean }) {
   const t = getDict(lang);
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+    <header className="brand-navy sticky top-0 z-30 border-b border-white/10">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6">
         <Link href={paths(lang).home} aria-label="Roofing Contractor Finder">
-          <Logo />
+          <Logo tone="dark" />
         </Link>
         <div className="flex items-center gap-2 sm:gap-3">
           <LangSwitcher lang={lang} />

@@ -173,11 +173,11 @@ export async function POST(request: NextRequest) {
     ["Language", lead.language],
   ];
   const text = ["New roofing estimate request", "", ...rows.map(([k, v]) => `${k}: ${v}`), "", "— Sent from roofingcontractorfinder.com"].join("\n");
-  const html = `<h2 style="font-family:Arial,sans-serif;color:#1E293B">New roofing estimate request</h2>
+  const html = `<h2 style="font-family:Arial,sans-serif;color:#0A1633">New roofing estimate request</h2>
 <table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">
-${rows.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#52607a">${k}</td><td style="padding:6px 0;color:#1E293B"><strong>${escapeHtml(v)}</strong></td></tr>`).join("\n")}
+${rows.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#475569">${k}</td><td style="padding:6px 0;color:#0A1633"><strong>${escapeHtml(v)}</strong></td></tr>`).join("\n")}
 </table>
-<p style="font-family:Arial,sans-serif;font-size:12px;color:#52607a">Sent from roofingcontractorfinder.com</p>`;
+<p style="font-family:Arial,sans-serif;font-size:12px;color:#475569">Sent from roofingcontractorfinder.com</p>`;
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
