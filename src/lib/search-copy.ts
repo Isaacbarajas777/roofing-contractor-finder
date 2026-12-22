@@ -65,12 +65,6 @@ export interface SearchCopy {
     action: string;
   };
   how: { title: string; lede: string; steps: { title: string; body: string }[] };
-  guide: {
-    title: string;
-    lede: string;
-    photoAlt: string;
-    items: { title: string; body: string }[];
-  };
   faq: { title: string; items: { q: string; a: string }[] };
   footer: { explore: string; languages: string };
 }
@@ -188,19 +182,6 @@ export const searchEn: SearchCopy = {
       { title: "Search by service and ZIP code", body: "Choose what your roof needs and enter your ZIP code so the request goes to the right area." },
       { title: "Add a few details about your roof", body: "Tell us the roof type and when you want the work done. It takes about a minute." },
       { title: "A local roofer contacts you", body: "Your request is sent to a roofing contractor serving your area, who reaches out to schedule a free estimate." },
-    ],
-  },
-  guide: {
-    title: "What to ask before you hire a roofer",
-    lede: "A few questions worth asking any contractor before you sign.",
-    photoAlt: "Close-up of dark architectural shingles along a roof edge with a metal drip edge and gutter",
-    items: [
-      { title: "Are you licensed and insured in my state?", body: "Ask for the license number and proof of liability insurance, and verify them with your state licensing board." },
-      { title: "What exactly is included in the estimate?", body: "Ask for a written estimate that lists tear-off, underlayment, flashing, disposal, and cleanup, not just a total." },
-      { title: "What materials and warranty do you use?", body: "Ask which manufacturer and product line will be installed, and what the manufacturer and workmanship warranties cover." },
-      { title: "Who will be on site, and for how long?", body: "Ask whether the crew is employed or subcontracted, who supervises the job, and how long the work should take." },
-      { title: "How do you handle permits and inspections?", body: "Ask who pulls the permit and whether the finished roof will be inspected." },
-      { title: "What is the payment schedule?", body: "Be cautious of requests for full payment up front. Ask what is due at each stage of the job." },
     ],
   },
   faq: {
@@ -329,19 +310,6 @@ export const searchEs: SearchCopy = {
       { title: "Busca por servicio y código postal", body: "Elige lo que necesita tu techo e ingresa tu código postal para que la solicitud llegue a la zona correcta." },
       { title: "Agrega unos detalles sobre tu techo", body: "Dinos el tipo de techo y cuándo quieres que se haga el trabajo. Toma alrededor de un minuto." },
       { title: "Un contratista local te contacta", body: "Tu solicitud se envía a un contratista de techos que trabaja en tu zona, quien se comunica contigo para programar un estimado gratis." },
-    ],
-  },
-  guide: {
-    title: "Qué preguntar antes de contratar a un techador",
-    lede: "Algunas preguntas que vale la pena hacerle a cualquier contratista antes de firmar.",
-    photoAlt: "Primer plano de tejas arquitectónicas oscuras en el borde de un techo con gotero de metal y canaleta",
-    items: [
-      { title: "¿Tiene licencia y seguro en mi estado?", body: "Pide el número de licencia y prueba de seguro de responsabilidad civil, y verifícalos con la junta de licencias de tu estado." },
-      { title: "¿Qué incluye exactamente el estimado?", body: "Pide un estimado por escrito que detalle el retiro del techo viejo, la base, los tapajuntas, el desecho y la limpieza, no solo un total." },
-      { title: "¿Qué materiales y garantía usan?", body: "Pregunta qué fabricante y línea de producto instalarán, y qué cubren las garantías del fabricante y de la mano de obra." },
-      { title: "¿Quién estará en la obra y por cuánto tiempo?", body: "Pregunta si el equipo es propio o subcontratado, quién supervisa el trabajo y cuánto debería durar." },
-      { title: "¿Cómo manejan los permisos y las inspecciones?", body: "Pregunta quién tramita el permiso y si el techo terminado será inspeccionado." },
-      { title: "¿Cuál es el calendario de pagos?", body: "Ten cuidado si piden el pago completo por adelantado. Pregunta qué se paga en cada etapa del trabajo." },
     ],
   },
   faq: {

@@ -95,29 +95,8 @@ export function LandingPage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        {/* Homeowner guide */}
-        <section id="guide" className="scroll-mt-16 border-t border-slate-200 bg-slate-50">
-          <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:px-8 lg:py-20">
-            <div>
-              <h2 className="font-display text-[1.75rem] font-medium tracking-[-0.01em] text-navy sm:text-[2.125rem]">{c.guide.title}</h2>
-              <p className="mt-2 text-[16px] leading-relaxed text-slate-600">{c.guide.lede}</p>
-              <div className="relative mt-6 hidden aspect-[4/3] overflow-hidden rounded-xl bg-slate-200 lg:block">
-                <Image src="/images/roof-detail.jpg" alt={c.guide.photoAlt} fill sizes="480px" className="object-cover" />
-              </div>
-            </div>
-            <dl className="border-t border-slate-200">
-              {c.guide.items.map((g) => (
-                <div key={g.title} className="border-b border-slate-200 py-5">
-                  <dt className="text-[17px] font-semibold text-navy">{g.title}</dt>
-                  <dd className="mt-1.5 text-[15px] leading-relaxed text-slate-600">{g.body}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-
         {/* FAQ */}
-        <section id="faq" className="scroll-mt-16 border-t border-slate-200 bg-white">
+        <section id="faq" className="scroll-mt-16 border-t border-slate-200 bg-slate-50">
           <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:px-8 lg:py-20">
             <h2 className="font-display text-[1.75rem] font-medium tracking-[-0.01em] text-navy sm:text-[2.125rem]">{c.faq.title}</h2>
             <div className="border-t border-slate-200">
