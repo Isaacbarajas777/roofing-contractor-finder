@@ -14,7 +14,7 @@ export default function StylesIndex() {
       <main className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
         <h1 className="text-[2rem] font-extrabold leading-[1.1] tracking-[-0.02em] sm:text-[2.5rem]">5 style options</h1>
         <p className="mt-3 text-[16px] leading-relaxed text-slate-600">
-          Each option is a full working page. Tap one to open it, try the buttons, and use the bar at the bottom to jump between styles.
+          Each option is a full working page. Tap one to open it, try the buttons, and use the bar at the top to jump between styles.
         </p>
         <ol className="mt-8 grid gap-4">
           {STYLES.map((s) => (
