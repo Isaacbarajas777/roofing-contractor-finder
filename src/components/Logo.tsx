@@ -13,13 +13,13 @@ export function RoofEmblem({ className = "h-10 w-10" }: { className?: string }) 
 /** Brand lockup: blue roof + magnifier badge beside the uppercase wordmark. */
 export function Logo({ tone = "light", className = "" }: { tone?: "light" | "dark"; className?: string }) {
   const main = tone === "dark" ? "text-white" : "text-navy";
-  const accent = tone === "dark" ? "text-[#6AA0FF]" : "text-accent";
+  const accent = tone === "dark" ? "text-[#7FB0FF]" : "text-accent";
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <RoofEmblem className="h-10 w-10 shrink-0 ring-1 ring-white/15 rounded-[10px]" />
+      <RoofEmblem className="h-9 w-9 shrink-0 sm:h-10 sm:w-10" />
       <span className="flex flex-col leading-none">
-        <span className={`text-[13px] font-extrabold uppercase tracking-[0.04em] sm:text-[15px] ${main}`}>Roofing Contractor</span>
-        <span className={`mt-1 text-[13px] font-extrabold uppercase tracking-[0.04em] sm:text-[15px] ${accent}`}>Finder</span>
+        <span className={`text-[12.5px] font-bold uppercase tracking-[0.03em] sm:text-[14px] ${main}`}>Roofing Contractor</span>
+        <span className={`mt-[3px] text-[12.5px] font-bold uppercase tracking-[0.03em] sm:text-[14px] ${accent}`}>Finder</span>
       </span>
     </span>
   );

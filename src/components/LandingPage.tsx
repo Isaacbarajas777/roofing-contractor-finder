@@ -1,138 +1,131 @@
-import Link from "next/link";
+import Image from "next/image";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
-import { Quiz } from "./Quiz";
-import { RoofEmblem } from "./Logo";
-import { getDict, paths, type Lang } from "@/lib/i18n";
-
-function ServiceIcon({ i }: { i: number }) {
-  const c = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  const icons = [
-    <><path d="M2.5 12 12 4l9.5 8" {...c} /><path d="M5.5 10v10h13V10" {...c} /><path d="M8 13.5h8M8 16.5h8" {...c} /></>,
-    <><path d="M12 3s6 6.4 6 10.5a6 6 0 0 1-12 0C6 9.4 12 3 12 3Z" {...c} /><path d="M14.5 8.5 11 13h3l-2.5 4" {...c} /></>,
-    <><path d="M7 15a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17.3 8 3.5 3.5 0 0 1 17 15" {...c} /><path d="m12.5 12-2.5 4h3.5L11 20.5" {...c} /></>,
-    <><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8 7.5 9.5 4.4-1.5 7.5-4.9 7.5-9.5V6L12 3Z" {...c} /><path d="m8.8 12 2.2 2.2 4.2-4.4" {...c} /></>,
-  ];
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
-      {icons[i]}
-    </svg>
-  );
-}
+import { SearchMatch } from "./SearchMatch";
+import { SearchLauncher } from "./SearchLauncher";
+import { getDict, type Lang } from "@/lib/i18n";
+import { getSearchCopy } from "@/lib/search-copy";
 
 export function LandingPage({ lang }: { lang: Lang }) {
-  const t = getDict(lang);
-  const p = paths(lang);
+  getDict(lang);
+  const c = getSearchCopy(lang);
   return (
     <>
       <Header lang={lang} />
       <main className="flex-1">
-        {/* Hero + quiz */}
-        <section className="brand-navy relative overflow-hidden">
-          <div className="relative mx-auto grid max-w-6xl gap-8 px-4 pb-14 pt-8 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-14 lg:pb-24 lg:pt-16">
-            <div className="lg:pt-4">
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-slate-200">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#6AA0FF]" aria-hidden="true" />
-                {t.hero.eyebrow}
-              </p>
-              <h1 className="mt-4 font-display text-[2.25rem] font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
-                {t.hero.title} <span className="text-[#6AA0FF]">{t.hero.titleAccent}</span>
+        {/* Hero: headline + search on the left, photograph on the right */}
+        <section className="border-b border-slate-200 bg-white">
+          <div className="mx-auto grid max-w-[1200px] gap-5 px-4 pb-10 pt-4 sm:px-6 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-14 lg:px-8 lg:pb-20 lg:pt-16">
+            <div className="order-2 lg:order-1">
+              <h1 className="max-w-[18ch] font-display text-[2rem] font-medium leading-[1.1] tracking-[-0.015em] text-navy sm:text-5xl lg:text-[3.5rem]">
+                {c.hero.title}
               </h1>
-              <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-hero-sub sm:text-lg">{t.hero.subtitle}</p>
-              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-slate-200">
-                {t.hero.bullets.map((b) => (
-                  <li key={b} className="inline-flex items-center gap-1.5">
-                    <svg viewBox="0 0 20 20" className="h-4 w-4 text-[#6AA0FF]" aria-hidden="true">
-                      <path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    {b}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-12 hidden lg:block" aria-hidden="true">
-                <RoofEmblem className="h-44 w-44 drop-shadow-[0_24px_40px_rgba(0,0,0,0.35)]" />
+              <p className="mt-3 max-w-[34rem] text-[16px] leading-relaxed text-slate-600 sm:mt-4 sm:text-[17px] lg:text-lg">{c.hero.lede}</p>
+              <div className="mt-5 sm:mt-7">
+                <SearchMatch lang={lang} />
               </div>
             </div>
-            <div className="lg:pt-2">
-              <Quiz lang={lang} />
-            </div>
+            <figure className="order-1 lg:order-2">
+              <div className="relative h-[150px] overflow-hidden rounded-lg bg-slate-100 sm:h-auto sm:aspect-[16/7] sm:rounded-xl lg:aspect-[5/5.2]">
+                <Image
+                  src="/images/hero-roof.jpg"
+                  alt={c.hero.photoAlt}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 600px, 100vw"
+                  className="object-cover object-[60%_40%]"
+                />
+              </div>
+              <figcaption className="mt-2.5 hidden text-[13px] text-slate-500 sm:block">{c.hero.caption}</figcaption>
+            </figure>
           </div>
         </section>
 
-        {/* How it works */}
-        <section id="how-it-works" className="bg-surface">
-          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{t.how.title}</h2>
-            <ol className="mt-8 grid gap-5 md:grid-cols-3">
-              {t.how.steps.map((s, i) => (
-                <li key={s.title} className="relative rounded-2xl border border-line bg-alt p-6">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent font-display text-lg font-bold text-white">{i + 1}</span>
-                  <h3 className="mt-4 text-lg font-semibold text-ink">{s.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.body}</p>
+        {/* Browse by roof type or project */}
+        <section id="roof-types" className="scroll-mt-16 bg-slate-50">
+          <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-[1.75rem] font-medium tracking-[-0.01em] text-navy sm:text-[2.125rem]">{c.browse.title}</h2>
+              <p className="mt-2 text-[16px] leading-relaxed text-slate-600">{c.browse.lede}</p>
+            </div>
+            <ul className="mt-8 grid border-t border-slate-200 sm:grid-cols-2 lg:grid-cols-3">
+              {c.browse.items.map((item) => (
+                <li key={item.key} className="group/cell border-b border-slate-200 sm:px-6 sm:[&:nth-child(odd)]:border-r sm:[&:nth-child(odd)]:pl-0 lg:border-r lg:[&:nth-child(3n)]:border-r-0 lg:[&:nth-child(3n+1)]:pl-0">
+                  <SearchLauncher service={item.key} className="group flex h-full w-full flex-col items-start py-6 text-left">
+                    <span className="text-[17px] font-semibold text-navy group-hover:text-accent">{item.title}</span>
+                    <span className="mt-1.5 text-[15px] leading-relaxed text-slate-600">{item.body}</span>
+                    <span className="mt-4 inline-flex items-center gap-1 text-[15px] font-medium text-accent">
+                      {c.browse.action}
+                      <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
+                        <path d="M4 10h11m-4-4.5 4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                  </SearchLauncher>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* How matching works */}
+        <section id="how-it-works" className="scroll-mt-16 border-t border-slate-200 bg-white">
+          <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:px-8 lg:py-20">
+            <div>
+              <h2 className="font-display text-[1.75rem] font-medium tracking-[-0.01em] text-navy sm:text-[2.125rem]">{c.how.title}</h2>
+              <p className="mt-2 text-[16px] leading-relaxed text-slate-600">{c.how.lede}</p>
+            </div>
+            <ol className="border-t border-slate-200">
+              {c.how.steps.map((s, i) => (
+                <li key={s.title} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-slate-200 py-6 sm:grid-cols-[4rem_1fr]">
+                  <span className="font-display text-[1.75rem] leading-none text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="text-[17px] font-semibold text-navy">{s.title}</h3>
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">{s.body}</p>
+                  </div>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        {/* Services */}
-        <section id="services" className="border-y border-line bg-alt">
-          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{t.services.title}</h2>
-            <p className="mt-3 text-[17px] leading-relaxed text-muted">{t.services.sub}</p>
-          </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {t.services.items.map((s, i) => (
-              <div key={s.title} className="flex gap-4 rounded-2xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(10,22,51,0.04)] sm:p-6">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                  <ServiceIcon i={i} />
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold text-ink">{s.title}</h3>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{s.body}</p>
-                </div>
+        {/* Homeowner guide */}
+        <section id="guide" className="scroll-mt-16 border-t border-slate-200 bg-slate-50">
+          <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:px-8 lg:py-20">
+            <div>
+              <h2 className="font-display text-[1.75rem] font-medium tracking-[-0.01em] text-navy sm:text-[2.125rem]">{c.guide.title}</h2>
+              <p className="mt-2 text-[16px] leading-relaxed text-slate-600">{c.guide.lede}</p>
+              <div className="relative mt-6 hidden aspect-[4/3] overflow-hidden rounded-xl bg-slate-200 lg:block">
+                <Image src="/images/roof-detail.jpg" alt={c.guide.photoAlt} fill sizes="480px" className="object-cover" />
               </div>
-            ))}
-          </div>
-          <div className="mt-8">
-            <Link href={`${p.home}#quote`} className="inline-flex min-h-[52px] items-center justify-center rounded-xl bg-accent px-6 text-base font-semibold text-white transition-colors hover:bg-accent-hover">
-              {t.services.cta}
-            </Link>
-          </div>
+            </div>
+            <dl className="border-t border-slate-200">
+              {c.guide.items.map((g) => (
+                <div key={g.title} className="border-b border-slate-200 py-5">
+                  <dt className="text-[17px] font-semibold text-navy">{g.title}</dt>
+                  <dd className="mt-1.5 text-[15px] leading-relaxed text-slate-600">{g.body}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="bg-surface">
-          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:py-20">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{t.faq.title}</h2>
-            <div className="divide-y divide-line rounded-2xl border border-line bg-alt">
-              {t.faq.items.map((f) => (
-                <details key={f.q} className="group px-5 py-4 sm:px-6">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">
+        <section id="faq" className="scroll-mt-16 border-t border-slate-200 bg-white">
+          <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:px-8 lg:py-20">
+            <h2 className="font-display text-[1.75rem] font-medium tracking-[-0.01em] text-navy sm:text-[2.125rem]">{c.faq.title}</h2>
+            <div className="border-t border-slate-200">
+              {c.faq.items.map((f) => (
+                <details key={f.q} className="group border-b border-slate-200">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[17px] font-medium text-navy [&::-webkit-details-marker]:hidden">
                     {f.q}
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line-strong text-muted transition-transform group-open:rotate-45" aria-hidden="true">
-                      <svg viewBox="0 0 20 20" className="h-3.5 w-3.5"><path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-                    </span>
+                    <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-45" aria-hidden="true">
+                      <path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                    </svg>
                   </summary>
-                  <p className="mt-3 pr-10 text-[15px] leading-relaxed text-muted">{f.a}</p>
+                  <p className="pb-5 pr-8 text-[15px] leading-relaxed text-slate-600">{f.a}</p>
                 </details>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* Final CTA */}
-        <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <div className="flex flex-col items-start gap-5 brand-navy relative overflow-hidden rounded-2xl px-6 py-8 text-white sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-10">
-            <div>
-              <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">{t.finalCta.title}</h2>
-              <p className="mt-2 text-[15px] text-hero-sub">{t.finalCta.body}</p>
-            </div>
-            <Link href={`${p.home}#quote`} className="inline-flex min-h-[52px] w-full items-center justify-center rounded-xl bg-accent px-6 text-base font-semibold text-white transition-colors hover:bg-accent-hover sm:w-auto">
-              {t.finalCta.button}
-            </Link>
           </div>
         </section>
       </main>
