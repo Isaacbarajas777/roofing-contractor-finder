@@ -48,16 +48,23 @@ export function LandingPage({ lang }: { lang: Lang }) {
               <h2 className="font-display text-[1.75rem] font-medium tracking-[-0.01em] text-navy sm:text-[2.125rem]">{c.browse.title}</h2>
               <p className="mt-2 text-[16px] leading-relaxed text-slate-600">{c.browse.lede}</p>
             </div>
-            <ul className="mt-8 grid border-t border-slate-200 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
               {c.browse.items.map((item) => (
-                <li key={item.key} className="group/cell border-b border-slate-200 sm:px-6 sm:[&:nth-child(odd)]:border-r sm:[&:nth-child(odd)]:pl-0 lg:border-r lg:[&:nth-child(3n)]:border-r-0 lg:[&:nth-child(3n+1)]:pl-0">
-                  <SearchLauncher service={item.key} className="group flex h-full w-full flex-col items-start py-6 text-left">
-                    <span className="text-[17px] font-semibold text-navy group-hover:text-accent">{item.title}</span>
-                    <span className="mt-1.5 text-[15px] leading-relaxed text-slate-600">{item.body}</span>
-                    <span className="mt-4 inline-flex items-center gap-1 text-[15px] font-medium text-accent">
-                      {c.browse.action}
-                      <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
-                        <path d="M4 10h11m-4-4.5 4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                <li key={item.key} className="flex">
+                  <SearchLauncher
+                    service={item.key}
+                    className="group flex w-full items-center gap-4 rounded-lg border border-slate-300 bg-white p-5 text-left shadow-sm transition hover:border-[#0A58E6] hover:bg-blue-50/40 active:scale-[0.99] active:bg-blue-50"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[17px] font-semibold text-[#0A1633]">{item.title}</span>
+                      <span className="mt-1 block text-[15px] leading-snug text-slate-600">{item.body}</span>
+                    </span>
+                    <span
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#0A58E6]/25 bg-[#0A58E6]/[0.06] text-[#0A58E6] transition-colors group-hover:bg-[#0A58E6] group-hover:text-white group-active:bg-[#0A58E6] group-active:text-white"
+                      aria-hidden="true"
+                    >
+                      <svg viewBox="0 0 20 20" className="h-[18px] w-[18px]">
+                        <path d="M4 10h11m-4-4.5 4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </span>
                   </SearchLauncher>

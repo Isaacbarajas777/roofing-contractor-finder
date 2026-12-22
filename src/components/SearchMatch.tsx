@@ -50,21 +50,6 @@ export function SearchMatch({ lang }: { lang: Lang }) {
     startedAt.current = Date.now();
   }, []);
 
-  // Browse cards / footer links can preselect a service.
-  useEffect(() => {
-    const handler = (e: Event) => {
-      const detail = (e as CustomEvent<SearchRequest>).detail || {};
-      if (detail.service) {
-        setService(detail.service);
-        const mapped = serviceToLead(detail.service);
-        if (mapped.roof) setRoof(mapped.roof);
-      }
-      setStage("search");
-      window.setTimeout(() => zipRef.current?.focus({ preventScroll: true }), 350);
-    };
-    window.addEventListener(SEARCH_EVENT, handler);
-    return () => window.removeEventListener(SEARCH_EVENT, handler);
-  }, []);
 
   useEffect(() => {
     if (!moved.current) {
@@ -101,18 +86,45 @@ export function SearchMatch({ lang }: { lang: Lang }) {
     beginFlow(service);
   };
 
-  const onChip = (key: ServiceKey) => {
+  // Start the match flow from a chosen service. A valid ZIP typed in the search bar is kept
+  // and carried into the contact step; otherwise ZIP is asked there.
+  const launch = (key: ServiceKey) => {
     setService(key);
-    if (!/^\d{5}$/.test(zip)) {
-      setZipError(c.search.zipError);
-      zipRef.current?.focus();
-      return;
-    }
     setZipError("");
-    beginFlow(key);
+    setErrors({});
+    const mapped = serviceToLead(key);
+    if (mapped.roof) {
+      // Material chosen: roof type is known, ask what they need help with.
+      setRoof(mapped.roof);
+      setProject("");
+      setNeedsProjectStep(true);
+      setStage("project");
+    } else {
+      // Project chosen: ask the roof type next.
+      setProject(mapped.project ?? "");
+      setNeedsProjectStep(false);
+      setStage("roof");
+    }
   };
 
-  const flow: Stage[] = needsProjectStep ? ["project", "roof", "timeline", "contact"] : ["roof", "timeline", "contact"];
+  const onChip = (key: ServiceKey) => launch(key);
+
+  // Browse cards launch the match flow straight at the next question (no ZIP needed yet).
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent<SearchRequest>).detail || {};
+      if (detail.service) launch(detail.service);
+    };
+    window.addEventListener(SEARCH_EVENT, handler);
+    return () => window.removeEventListener(SEARCH_EVENT, handler);
+  }, []);
+
+  const roofKnown = needsProjectStep && !!roof && ["shingle", "tile", "metal", "flat"].includes(service);
+  const flow: Stage[] = needsProjectStep
+    ? roofKnown
+      ? ["project", "timeline", "contact"]
+      : ["project", "roof", "timeline", "contact"]
+    : ["roof", "timeline", "contact"];
   const stepIndex = flow.indexOf(stage);
 
   const goBack = () => {
@@ -267,7 +279,7 @@ export function SearchMatch({ lang }: { lang: Lang }) {
                   <button
                     type="button"
                     onClick={() => onChip(chip.key)}
-                    className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-navy transition-colors hover:border-navy"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-[15px] font-medium text-navy shadow-sm transition hover:border-accent hover:bg-blue-50/40 active:scale-[0.98] active:bg-blue-50"
                   >
                     {chip.label}
                   </button>
@@ -283,8 +295,13 @@ export function SearchMatch({ lang }: { lang: Lang }) {
         <div className="step-in rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(10,22,51,0.05),0_12px_32px_-16px_rgba(10,22,51,0.18)]">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-3.5 text-sm sm:px-6">
             <p className="text-slate-600">
-              <span className="font-medium text-navy">{m.yourSearch}:</span>{" "}
-              {service ? c.services[service] : projectLabel} · <span className="tabular-nums">{zip}</span>
+              <span className="font-medium text-navy">{m.selected}:</span>{" "}
+              {service ? c.services[service] : projectLabel}
+              {/^\d{5}$/.test(zip) && (
+                <>
+                  {" "}· <span className="tabular-nums">{zip}</span>
+                </>
+              )}
             </p>
             {stage !== "done" && (
               <button type="button" onClick={() => setStage("search")} className="font-medium text-accent underline-offset-4 hover:underline">
@@ -312,7 +329,7 @@ export function SearchMatch({ lang }: { lang: Lang }) {
                 <h2 ref={headingRef} tabIndex={-1} className="text-xl font-semibold tracking-tight text-navy outline-none">{m.projectQ}</h2>
                 <div className="mt-4 grid gap-2.5">
                   {m.projectOptions.map((o) => (
-                    <button key={o.key} type="button" onClick={() => { setProject(o.key); setStage("roof"); }} className={optionBtn(project === o.key)} aria-pressed={project === o.key}>
+                    <button key={o.key} type="button" onClick={() => { setProject(o.key); setStage(roofKnown ? "timeline" : "roof"); }} className={optionBtn(project === o.key)} aria-pressed={project === o.key}>
                       <span className="text-[16px] font-medium text-navy">{o.label}</span>
                       <Chevron />
                     </button>

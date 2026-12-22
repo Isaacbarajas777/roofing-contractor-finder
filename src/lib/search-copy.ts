@@ -26,6 +26,7 @@ export interface SearchCopy {
   match: {
     title: string;
     yourSearch: string;
+    selected: string;
     change: string;
     stepOf: (n: number, total: number) => string;
     needService: string;
@@ -104,14 +105,15 @@ export const searchEn: SearchCopy = {
     repair: "Leak & repair",
     storm: "Storm / hail damage",
     inspection: "Free inspection",
-    shingle: "Shingle roof",
-    tile: "Tile roof",
-    metal: "Metal roof",
-    flat: "Flat roof",
+    shingle: "Asphalt shingle roofs",
+    tile: "Tile roofs",
+    metal: "Metal roofs",
+    flat: "Flat & low-slope roofs",
   },
   match: {
     title: "Get matched with a local roofer",
     yourSearch: "Your search",
+    selected: "Selected",
     change: "Change",
     stepOf: (n, t) => `Step ${n} of ${t}`,
     needService: "First, what do you need help with?",
@@ -170,7 +172,7 @@ export const searchEn: SearchCopy = {
     title: "Browse by roof type or project",
     lede: "Pick the option closest to your situation to start a search.",
     items: [
-      { key: "shingle", title: "Shingle roofs", body: "Asphalt and architectural shingles, the most common residential roof in the U.S." },
+      { key: "shingle", title: "Asphalt shingle roofs", body: "The most common residential roof in the U.S." },
       { key: "tile", title: "Tile roofs", body: "Clay and concrete tile, common in the Southwest, Florida, and California." },
       { key: "metal", title: "Metal roofs", body: "Standing seam and metal panel roofs for homes and outbuildings." },
       { key: "flat", title: "Flat & low-slope roofs", body: "Membrane and built-up roofs on flat sections, additions, and garages." },
@@ -244,14 +246,15 @@ export const searchEs: SearchCopy = {
     repair: "Goteras y reparaciones",
     storm: "Daño por tormenta / granizo",
     inspection: "Inspección gratis",
-    shingle: "Techo de tejas de asfalto",
-    tile: "Techo de teja",
-    metal: "Techo de metal",
-    flat: "Techo plano",
+    shingle: "Techos de tejas de asfalto",
+    tile: "Techos de teja",
+    metal: "Techos de metal",
+    flat: "Techos planos y de poca pendiente",
   },
   match: {
     title: "Conéctate con un contratista local",
     yourSearch: "Tu búsqueda",
+    selected: "Seleccionado",
     change: "Cambiar",
     stepOf: (n, t) => `Paso ${n} de ${t}`,
     needService: "Primero, ¿qué necesitas para tu techo?",
@@ -313,7 +316,7 @@ export const searchEs: SearchCopy = {
       { key: "shingle", title: "Techos de tejas de asfalto", body: "Tejas de asfalto y arquitectónicas, el techo residencial más común en EE. UU." },
       { key: "tile", title: "Techos de teja", body: "Teja de barro y de concreto, común en el suroeste, Florida y California." },
       { key: "metal", title: "Techos de metal", body: "Techos de junta alzada y paneles de metal para casas y otras construcciones." },
-      { key: "flat", title: "Techos planos", body: "Techos de membrana en secciones planas, ampliaciones y garajes." },
+      { key: "flat", title: "Techos planos y de poca pendiente", body: "Techos de membrana en secciones planas, ampliaciones y garajes." },
       { key: "storm", title: "Daño por tormenta y granizo", body: "Tejas faltantes, abolladuras y goteras después de viento, granizo o lluvia fuerte." },
       { key: "repair", title: "Reparación de goteras", body: "Goteras activas, tapajuntas dañados y zonas desgastadas que necesitan arreglo." },
     ],
