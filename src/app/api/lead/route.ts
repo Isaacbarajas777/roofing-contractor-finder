@@ -25,7 +25,8 @@ const ROOF: Record<string, string> = {
   shingle: "Shingle",
   tile: "Tile",
   metal: "Metal",
-  flat: "Flat / Not sure",
+  flat: "Flat",
+  unsure: "Not sure",
 };
 const TIMELINE: Record<string, string> = {
   asap: "ASAP (active leak)",
@@ -92,15 +93,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: "Invalid JSON body." }, { status: 400 });
   }
 
-  // Honeypot: people never see this field. Pretend success, send nothing.
-  if (typeof body.website === "string" && body.website.trim() !== "") {
-    return NextResponse.json({ ok: true });
-  }
+  // Honeypot: people never see this field. Entries that trip it are still delivered,
+  // but flagged for review instead of being dropped.
+  const flaggedForReview = typeof body.website === "string" && body.website.trim() !== "";
 
   // Time trap: a 4-step quiz submitted within 2 seconds of loading is a bot.
   if (typeof body.startedAt === "number" && Number.isFinite(body.startedAt)) {
     const elapsed = Date.now() - body.startedAt;
-    if (elapsed >= 0 && elapsed < MIN_FILL_MS) {
+    if (!flaggedForReview && elapsed >= 0 && elapsed < MIN_FILL_MS) {
       return NextResponse.json({ ok: true });
     }
   }
@@ -126,10 +126,10 @@ export async function POST(request: NextRequest) {
 
   const errors: Record<string, string> = {};
   if (!/^\d{5}$/.test(zip)) errors.zip = "invalid";
-  if (name.length < 2) errors.name = "invalid";
+  if (name.length < 1) errors.name = "invalid";
   if (
     !/^[+\d\s().-]+$/.test(phoneRaw) ||
-    !(phoneDigits.length >= 10 && phoneDigits.length <= 15)
+    !(phoneDigits.length === 10 || (phoneDigits.length === 11 && phoneDigits.startsWith("1")))
   ) {
     errors.phone = "invalid";
   }
@@ -151,6 +151,7 @@ export async function POST(request: NextRequest) {
     timeline: timeline ? TIMELINE[timeline] : "(not answered)",
     language: language === "es" ? "Spanish" : "English",
     receivedAt: receivedAt.toISOString(),
+    flaggedForReview,
   };
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -158,7 +159,10 @@ export async function POST(request: NextRequest) {
   const from = process.env.LEAD_FROM_EMAIL || "Roofing Contractor Finder <onboarding@resend.dev>";
 
   if (!apiKey || !to) {
-    console.log("[lead] preview mode (RESEND_API_KEY / LEAD_TO_EMAIL not set):", JSON.stringify(lead));
+    console.log(
+      `[lead]${flaggedForReview ? " [REVIEW - HONEYPOT]" : ""} preview mode (RESEND_API_KEY / LEAD_TO_EMAIL not set):`,
+      JSON.stringify(lead)
+    );
     return NextResponse.json({ ok: true, mode: "preview" });
   }
 
@@ -171,9 +175,11 @@ export async function POST(request: NextRequest) {
     ["Roof type", lead.roofType],
     ["Timeline", lead.timeline],
     ["Language", lead.language],
+    ...(flaggedForReview ? ([["Review", "Flagged for review: hidden spam-check field was filled in"]] as [string, string][]) : []),
   ];
-  const text = ["New roofing estimate request", "", ...rows.map(([k, v]) => `${k}: ${v}`), "", "— Sent from roofingcontractorfinder.com"].join("\n");
-  const html = `<h2 style="font-family:Arial,sans-serif;color:#0A1633">New roofing estimate request</h2>
+  const heading = flaggedForReview ? "[REVIEW - HONEYPOT] New roofing estimate request" : "New roofing estimate request";
+  const text = [heading, "", ...rows.map(([k, v]) => `${k}: ${v}`), "", "— Sent from roofingcontractorfinder.com"].join("\n");
+  const html = `<h2 style="font-family:Arial,sans-serif;color:#0A1633">${escapeHtml(heading)}</h2>
 <table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">
 ${rows.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#475569">${k}</td><td style="padding:6px 0;color:#0A1633"><strong>${escapeHtml(v)}</strong></td></tr>`).join("\n")}
 </table>
@@ -186,7 +192,7 @@ ${rows.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#475569">${k
       body: JSON.stringify({
         from,
         to: to.split(",").map((s) => s.trim()).filter(Boolean),
-        subject: `New roofing lead · ${lead.zip} · ${lead.project} · ${lead.language}`,
+        subject: `${flaggedForReview ? "[REVIEW - HONEYPOT] " : ""}New roofing lead · ${lead.zip} · ${lead.project} · ${lead.language}`,
         text,
         html,
         ...(lead.email ? { reply_to: lead.email } : {}),
