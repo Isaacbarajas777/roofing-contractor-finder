@@ -36,15 +36,15 @@ export function LandingPage({ lang }: { lang: Lang }) {
 
         <main className="flex-1">
           {/* Opening screen: headline + Step 1, photo beside on desktop and below on phones */}
-          <section className="mx-auto max-w-[1240px] px-5 pb-14 pt-9 sm:px-8 lg:pb-24 lg:pt-14">
+          <section className="mx-auto max-w-[1240px] px-5 pb-14 pt-6 sm:px-8 sm:pt-9 lg:pb-24 lg:pt-14">
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-7">
                 <p className="text-[12px] font-semibold uppercase tracking-[0.22em] text-[#0B57E3]">{c.eyebrow}</p>
-                <h1 className="mt-4 max-w-[14ch] text-[2.75rem] leading-[1.0] tracking-[-0.02em] sm:text-[3.5rem] lg:text-[4rem]" style={serif}>
+                <h1 className="mt-3 max-w-[14ch] sm:mt-4 text-[2.75rem] leading-[1.0] tracking-[-0.02em] sm:text-[3.5rem] lg:text-[4rem]" style={serif}>
                   {c.headline[0]} <span className="italic text-[#3A3630]">{c.headline[1]}</span> {c.headline[2]}
                 </h1>
-                <p className="mt-5 max-w-[32rem] text-[17px] leading-[1.6] text-[#4A463E] sm:text-[18px]">{c.lede}</p>
-                <HomePanel className="relative mt-7 max-w-[38rem]" />
+                <p className="mt-3 max-w-[32rem] sm:mt-5 text-[17px] leading-[1.6] text-[#4A463E] sm:text-[18px]">{c.lede}</p>
+                <HomePanel className="relative mt-5 max-w-[38rem] sm:mt-7" />
               </div>
 
               <div className="relative lg:col-span-5 lg:pt-2">

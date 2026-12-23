@@ -13,7 +13,7 @@ export interface HomeCopy {
   trust: [string, string, string];
   stepOf: (n: number, total: number) => string;
   back: string;
-  step1: { q: string; options: { key: ProjectKey; label: string; desc: string }[] };
+  step1: { q: string; options: { key: ProjectKey; label: string; desc: string; img: string }[] };
   step2: { q: string; options: { key: RoofKey; label: string; img: string; alt: string }[]; unsure: string };
   step3: { q: string; options: { key: TimeKey; label: string }[] };
   step4: {
@@ -56,10 +56,10 @@ export const homeEn: HomeCopy = {
   step1: {
     q: "What do you need help with?",
     options: [
-      { key: "replacement", label: "New roof", desc: "Full replacement" },
-      { key: "repair", label: "Leak repair", desc: "Leaks & flashing" },
-      { key: "storm", label: "Storm damage", desc: "Wind or hail" },
-      { key: "inspection", label: "Inspection", desc: "Free check-up" },
+      { key: "replacement", label: "New roof", desc: "Full replacement", img: "/images/styles/step1-new-roof.jpg" },
+      { key: "repair", label: "Leak repair", desc: "Leaks & flashing", img: "/images/styles/step1-leak-repair.jpg" },
+      { key: "storm", label: "Storm damage", desc: "Wind or hail", img: "/images/styles/step1-storm-damage.jpg" },
+      { key: "inspection", label: "Inspection", desc: "Free check-up", img: "/images/styles/step1-inspection.jpg" },
     ],
   },
   step2: {
@@ -143,10 +143,10 @@ export const homeEs: HomeCopy = {
   step1: {
     q: "¿Qué necesitas para tu techo?",
     options: [
-      { key: "replacement", label: "Techo nuevo", desc: "Reemplazo completo" },
-      { key: "repair", label: "Reparación de goteras", desc: "Goteras y tapajuntas" },
-      { key: "storm", label: "Daño por tormenta", desc: "Viento o granizo" },
-      { key: "inspection", label: "Inspección", desc: "Revisión gratis" },
+      { key: "replacement", label: "Techo nuevo", desc: "Reemplazo completo", img: "/images/styles/step1-new-roof.jpg" },
+      { key: "repair", label: "Reparación de goteras", desc: "Goteras y tapajuntas", img: "/images/styles/step1-leak-repair.jpg" },
+      { key: "storm", label: "Daño por tormenta", desc: "Viento o granizo", img: "/images/styles/step1-storm-damage.jpg" },
+      { key: "inspection", label: "Inspección", desc: "Revisión gratis", img: "/images/styles/step1-inspection.jpg" },
     ],
   },
   step2: {

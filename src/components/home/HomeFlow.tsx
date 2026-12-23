@@ -230,9 +230,6 @@ export function HomeFlow({ lang, children }: { lang: Lang; children: ReactNode }
     a.roof === "unsure" ? c.step2.unsure : c.step2.options.find((o) => o.key === a.roof)?.label ?? c.notAnswered;
   const timeLabel = c.step3.options.find((o) => o.key === a.timeline)?.label ?? c.notAnswered;
 
-  const tileCls = (selected: boolean) =>
-    "flex min-h-[84px] w-full flex-col justify-center border px-4 py-3 text-left transition-colors sm:px-5 " +
-    (selected ? "border-[#0B57E3] bg-[#0B57E3]/[0.06]" : "border-[#D6CFC0] bg-[#FBFAF6]/60 hover:border-[#1C1A17] active:bg-[#EFEBE1]");
 
   const inputCls = (bad?: string) =>
     "block h-[52px] w-full rounded-none border bg-white px-3.5 text-[16px] text-[#1C1A17] placeholder:text-[#9A9386] transition-colors focus:border-[#0B57E3] focus:outline-none focus:ring-2 focus:ring-[#0B57E3]/20 " +
@@ -279,12 +276,27 @@ export function HomeFlow({ lang, children }: { lang: Lang; children: ReactNode }
                 {c.step1.q}
               </h2>
               <div className="mt-5 grid grid-cols-2 gap-3">
-                {c.step1.options.map((o) => (
-                  <button key={o.key} type="button" onClick={() => chooseProject(o.key)} aria-pressed={a.project === o.key} className={tileCls(a.project === o.key)}>
-                    <span className="block text-[16px] font-semibold leading-snug text-[#1C1A17] sm:text-[17px]">{o.label}</span>
-                    <span className="mt-0.5 block text-[13.5px] leading-snug text-[#5B564C] sm:text-[14px]">{o.desc}</span>
-                  </button>
-                ))}
+                {c.step1.options.map((o) => {
+                  const on = a.project === o.key;
+                  return (
+                    <button
+                      key={o.key}
+                      type="button"
+                      onClick={() => chooseProject(o.key)}
+                      aria-pressed={on}
+                      className={"group block overflow-hidden border text-left transition-colors " + (on ? "border-[#0B57E3] bg-[#0B57E3]/[0.06] ring-1 ring-[#0B57E3]" : "border-[#CFC7B6] bg-[#FBFAF6]/60 hover:border-[#1C1A17] active:bg-[#EFEBE1]")}
+                    >
+                      {/* Decorative: the visible label below names the option, so alt is empty in both languages. */}
+                      <span className="relative block aspect-[16/9] overflow-hidden bg-[#E3DCCD] sm:aspect-[3/2]">
+                        <Image src={o.img} alt="" fill sizes="(min-width: 1024px) 290px, (min-width: 640px) 300px, 45vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                      </span>
+                      <span className="block px-3 py-2.5 sm:px-4 sm:py-3">
+                        <span className="block text-[16px] font-semibold leading-snug text-[#1C1A17] sm:text-[17px]">{o.label}</span>
+                        <span className="mt-0.5 block text-[13.5px] leading-snug text-[#5B564C] sm:text-[14px]">{o.desc}</span>
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}
